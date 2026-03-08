@@ -1,0 +1,36 @@
+﻿@model List<TareaEntity>
+
+    <div class="row">
+        <div class="col-6">
+            <h2>Lista de Tareas</h2>
+        </div>
+        <div class="col-6 text-end">
+            <a class="btn btn-primary" asp-controller="Tareas" asp-action="Nuevo">Nuevo</a>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-12">
+            <table class="table table-striped">
+                <tr>
+                    <td>Tarea</td>
+                    <td>Descripcion</td>
+                    <td>Fecha</td>
+                    <td>Acciones</td>
+                </tr>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Tarea</td>
+                    <td>@item.Descripcion</td>
+                    <td>@item.Fecha.ToString("dd/MM/yyyy")</td>
+                    <td>
+                        <a class="btn btn-warning" asp-controller="Tareas" asp-action="Modificar" asp-route-id="@item.Id">Modificar</a>
+                        <a class="btn btn-danger" asp-controller="Tareas" asp-action="Borrar" asp-route-id="@item.Id">Borrar</a>
+                    </td>
+                </tr>
+            }
+            </table>
+        </div>
+    </div>
+  
