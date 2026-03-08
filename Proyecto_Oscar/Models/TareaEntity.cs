@@ -13,5 +13,8 @@ namespace Proyecto_Oscar.Models
         [Required]
         [DataType(DataType.Date)] public DateTime Fecha { get; set; } = DateTime.Now;
         [Required] public bool Estatus { get; set; }
+
+        
+        [Required] public bool Completado { get; set; }
     }
 }

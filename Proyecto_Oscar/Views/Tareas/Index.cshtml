@@ -17,6 +17,7 @@
                     <td>Descripcion</td>
                     <td>Fecha</td>
                     <td>Acciones</td>
+                    <td>Completado</td>
                 </tr>
             @foreach (var item in Model)
             {
@@ -27,6 +28,9 @@
                     <td>
                         <a class="btn btn-warning" asp-controller="Tareas" asp-action="Modificar" asp-route-id="@item.Id">Modificar</a>
                         <a class="btn btn-danger" asp-controller="Tareas" asp-action="Borrar" asp-route-id="@item.Id">Borrar</a>
+                    </td>
+                    <td>
+                        <input type="checkbox" class="form-check-input" @(item.Completado ? "checked" : "") />
                     </td>
                 </tr>
             }
